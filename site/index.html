@@ -31,13 +31,14 @@
       </div>
       <section aria-label="场景播放器">
         <div class="screen">
+          <div role="status" id="loading">正在载入湖畔画面…</div>
           <canvas id="view" width="1280" height="540" role="img" aria-describedby="notes"></canvas>
           <div class="plate">
             <span id="number"></span>
             <h2 id="subject"></h2>
           </div>
         </div>
-        <div class="toolbar">
+        <div class="toolbar" inert>
           <button id="play" type="button" aria-label="播放"></button>
           <button id="reset" aria-label="从头回放" title="从头回放">
             <svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5.5 17M4 4V10H10" /></svg>
@@ -66,7 +67,7 @@
           </button>
         </div>
       </section>
-      <div id="chooser" role="group" aria-label="选择观察对象">
+      <div id="chooser" inert role="group" aria-label="选择观察对象">
         <button data-id="ducks">
           <canvas aria-hidden="true"></canvas><span>01<em>中华绿头鸭群游</em></span>
         </button>

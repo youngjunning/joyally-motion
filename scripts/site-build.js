@@ -12,6 +12,10 @@ const read = file => fs.readFileSync(path.join(source, file), 'utf8')
 fs.rmSync(dest, { recursive: true, force: true })
 for (const name of ['index.html', 'style.css', 'mark.svg', 'model.js', 'art.js', 'player.js'])
   output(name, read('site/' + name).replaceAll('../assets/index.html', 'studies/index.html'))
+for (const plate of ['water', 'meadow', 'path', 'hero', 'wildlife']) {
+  const image = 'plates/' + plate + '.webp'
+  output(image, fs.readFileSync(path.join(source, 'site', image)))
+}
 for (const name of ['motion.js', 'scenes.js']) output('scripts/' + name, read('scripts/' + name))
 for (const name of ['paint.js', 'controls.js', 'index.html', 'lab.html']) {
   let data = read('assets/' + name)

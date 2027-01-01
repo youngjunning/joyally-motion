@@ -12,6 +12,7 @@ async function check(browser) {
   const img = () => p.locator('#view').evaluate(c => c.toDataURL())
   const slider = p.locator('[type=range]').first()
   await p.goto(base)
+  await p.waitForSelector('[data-id=ducks][aria-pressed=true]')
   for (const width of [320, 390, 768, 1366]) {
     await p.setViewportSize({ width, height: 890 })
     for (const id of ['walk', 'deer', 'ducks']) {
@@ -68,7 +69,7 @@ async function check(browser) {
     .locator('footer a')
     .first()
     .click()
-  await p.waitForSelector('#view')
+  await p.waitForSelector('[data-id=ducks][aria-pressed=true]')
   await p.emulateMedia({ reducedMotion: 'no-preference' })
   await p.goto(new URL('#deer', base).href)
   await p.waitForSelector('[data-id=deer][aria-pressed=true]')
@@ -76,6 +77,29 @@ async function check(browser) {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await button('播放').waitFor()
   assert.deepEqual(errors, [])
+  const failure = await browser.newPage()
+  await failure.route('**/plates/hero.webp', route => route.abort())
+  await failure.goto(base)
+  await failure
+    .getByRole('status')
+    .filter({ hasText: '画面加载失败' })
+    .waitFor({ timeout: 6000 })
+  assert.ok(await failure.locator('#loading').evaluate(el => !el.closest('[inert]')))
+  for (const selector of ['#play', '[data-id=ducks]']) {
+    assert.ok(
+      await failure.locator(selector).evaluate(el => {
+        el.focus()
+        return document.activeElement !== el
+      })
+    )
+  }
+  assert.ok(
+    await failure
+      .locator('nav a')
+      .last()
+      .isVisible()
+  )
+  await failure.close()
   console.log(
     'Passed',
     base,

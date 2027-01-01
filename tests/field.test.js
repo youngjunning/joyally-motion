@@ -20,8 +20,10 @@ test('approaching walker projects fixed stance points while moving toward the ca
     const a = approach(t),
       b = approach(t + 0.001)
     assert.ok(a.legs.some(l => l.stance))
-    assert.ok(a.scale < b.scale)
+    if (t < 12) assert.ok(a.scale < b.scale)
     a.legs.forEach((l, i) => {
+      near(Math.hypot((l.kneeZ - a.center) * 63, a.height - l.kneeHeight), 27)
+      near(Math.hypot((l.kneeZ - l.ground) * 63, l.kneeHeight - l.lift), 27)
       const next = b.legs[i]
       if (l.stance && next.stance) {
         near(l.x, next.x)
@@ -52,5 +54,17 @@ test('seeking backward restores the exact pose', () => {
     const a = pose(4.75)
     pose(12)
     assert.deepEqual(a, pose(4.75))
+  }
+})
+
+test('the final step closes to a stationary two-foot stance', () => {
+  const end = approach(12)
+  near(end.center, approach(12.1).center)
+  near(end.drive, 0)
+  assert.ok((end.center - approach(11.999).center) / 0.001 < 0.002)
+  for (const leg of end.legs) {
+    near(leg.ground, end.center)
+    near(leg.lift, 0)
+    assert.ok(leg.stance)
   }
 })

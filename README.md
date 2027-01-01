@@ -6,7 +6,8 @@
 
 打开[中华绿头鸭群游](https://motion.youngjunning.com/#ducks)、[小界从远处走来](https://motion.youngjunning.com/#walk)或[梅花鹿散步](https://motion.youngjunning.com/#deer)。每段 12 秒，可暂停、变速、逐帧和显示辅助线。系统要求减少动态效果时从静止画面开始。直接打开 [site/index.html](site/index.html) 也能离线演示。
 
-- [模型](site/model.js)按绝对秒数求值。[绘制](site/art.js)将静态山水、角色和前景分层。鸭群以错相划水带动尾迹，造型参考[绿头鸭的羽色特征](https://www.allaboutbirds.org/guide/Mallard/id/)。人物用固定相机投影脚底接触点。鹿群按左右前后足的相位、三段刚性腿骨和支撑期锁足实现风格化行走。它们是原创程序化运动示例，未使用产品源码、原图或录屏。
+- [模型](site/model.js)按绝对秒数求值。[绘制](site/art.js)将[湖畔场景与角色图集](site/plates)分层。插画由 AI 参考用户提供的湖畔画面重新绘制，保留银蓝发、蓝星发饰和青绿绣衣，补画正面走姿。发布包不含原始截图或业务仓库文件。
+- 鸭群参考[绿头鸭的羽色特征](https://www.allaboutbirds.org/guide/Mallard/id/)，头颈绕领口转动，倒影随姿态变化，尾迹取样自先前的划水位置。小界用固定相机投影双腿，最后两步减速并脚。梅花鹿以三段腿骨和支撑期锁足行走。动作由程序驱动二维分层插画，水波是视觉近似，未模拟完整流体或布料。
 - 角色的橙点标支撑，白点标摆动。手机端跟随鹿群和鸭群裁切画面，量滑移时应相对地面参照。播放依赖浏览器绘制时钟，逐帧以 1/24 秒取样，高低帧率可共享相同时刻。
 - 运行 `node scripts/site-build.js` 重建可发布的 dist 目录。它只包括场景站、八组基础实验、旧水轮单项演示和静态站点配置。不要上传整个仓库。可在根目录运行 `python3 -m http.server 4357 --bind 127.0.0.1 --directory dist`，另一个终端按[检查环境](references/delivery-contract.md)准备 Chrome 和 playwright-core，运行 `node scripts/site-check.js`。发布后再以站点 URL 作为第一个参数回验。
 - 发布时在 dist 目录确认 Vercel 项目 motion-youngjunning-com。按项目与域名核对部署，避免混用其他子站配置。GitHub Actions 检查模型和构建，网站另行部署。

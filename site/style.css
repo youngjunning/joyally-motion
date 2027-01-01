@@ -110,7 +110,8 @@ canvas {
 .plate {
   position: absolute;
   top: 9%;
-  left: 20%;
+  left: 26%;
+  text-shadow: 0 0 8px #fffde8, 0 1px 3px #fff6da;
   color: #173a36;
 }
 #number {
@@ -330,16 +331,15 @@ footer {
     object-position: var(--pos, 50%) center;
   }
   .plate {
-    left: 15%;
+    left: 9%;
     top: 6%;
-    text-shadow: 0 1px 8px #fff9da;
   }
   #number {
     font-size: 9px;
     letter-spacing: 1px;
   }
   h2 {
-    font-size: 20px;
+    font-size: 18px;
     margin: 0;
   }
   .toolbar {
@@ -400,11 +400,30 @@ footer {
   .steps button {
     width: 26px;
   }
-  .plate {
-    left: 19%;
-    top: 5%;
-  }
+
   .toolbar {
     gap: 5px 6px;
+  }
+}
+#loading {
+  position: absolute;
+  inset: 0;
+  background: #f4f0de;
+  z-index: 2;
+  text-align: center;
+  align-content: center;
+}
+
+@media (min-width: 661px) {
+  .screen[data-scene='walk'] .plate {
+    left: 31%;
+    top: 12%;
+  }
+}
+@media (max-width: 660px) {
+  .screen[data-scene='walk'] .plate {
+    left: 13%;
+    top: 6%;
+    background: radial-gradient(ellipse closest-side, #fff8e9ba, transparent);
   }
 }
