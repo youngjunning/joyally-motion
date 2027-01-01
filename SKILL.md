@@ -1,6 +1,6 @@
 ---
 name: joyally-animation
-description: 设计、实现、调试和评审网页与 App 动效、交互过渡、动态图形、动态插画、角色步态、机械和环境动画。处理动画生硬、滑步、惯性、重力、穿模、循环跳帧等问题，支持实时界面与视频镜头中的物体运动。Use for UI animation, motion design, character animation and physically based motion.
+description: 设计、实现、调试和评审网页与 App 动效、交互过渡、动态图形、动态插画、角色步态、机械、环境、物理和特效动画。处理动画生硬、滑步、惯性、重力、穿模、循环跳帧等问题，支持实时界面与视频镜头中的物体运动。Use for UI animation, interaction animation, motion graphics, character, mechanical, environment, physics-based and FX animation, including legacy joyally-motion requests.
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
@@ -9,6 +9,21 @@ metadata:
 # Joyally Animation
 
 先判断用户要解释、设计方案、可运行实现、修复还是评审。只提问时直接解释。要求改动时从现有作品、运行入口和失败时刻开始，保留已认可的造型、构图与技术栈。用用户能观察的变化说明取舍。
+
+## 按问题取用
+
+解释物理感、动画十二原则、运动学、动力学或视觉感知时查[原理与反例](references/foundations.md)。技术选择、旧 joyally-motion 能力和 2D、3D、物理引擎接入见[选型矩阵](references/tool-matrix.md)。定位任务后按需读专项指南。组合场景按因果链串联，例如水轮带水、脱离、碰撞、飞沫和水波。
+
+| 专项 | 检查重点 | 可调正反例 |
+| --- | --- | --- |
+| [界面动画](references/ui.md) | 按钮、弹窗、导航与数字反馈 | [弹簧频率](assets/index.html#ui) |
+| [交互动画](references/interaction.md) | 抓取、滚动、手势和跟随 | [抓取偏移](assets/index.html#interaction) |
+| [动态图形](references/graphics.md) | Logo、文字、图表与品牌节拍 | [入场间隔](assets/index.html#graphics) |
+| [角色动画](references/character.md) | 骨架、重心、步态和滑步 | [沙鸟步幅](assets/index.html#character) |
+| [机械动画](references/mechanical.md) | 枢轴、传动与限位 | [水轮转速](assets/index.html#mechanical) |
+| [环境动画](references/environment.md) | 风场、水面、云雾与空间层级 | [苇岸风速](assets/index.html#environment) |
+| [物理动画](references/physics.md) | 重力、惯性、碰撞、阻尼和流体 | [恢复系数](assets/index.html#physics) |
+| [特效动画](references/fx.md) | 粒子、光影、烟雾和事件同步 | [飞沫数量](assets/index.html#fx) |
 
 ## 分清谁在动
 
@@ -21,7 +36,7 @@ metadata:
 1. 找驱动。由输入、状态切换、时间、受力还是接触触发？定位实际控制该属性的组件、骨骼、时间线或画面层。静帧只能支持构图和姿态判断。
 2. 找不变量。例子包括拖动时指针和把手的相对位置、着地的脚、轮轴、固定端、支架连接点。先修这些关系，再调速度、停顿和次级动作。
 3. 先用代表动作做短样。保持同一构图和时间基准，只改变影响判断的变量。检查起动、关键接触、停止、中断或循环接缝。方向已明确时直接完成，不额外设置人工确认。
-4. 按需求交回可运行入口、源文件或成片。报告观察到的行为、已验证条件、未测边界。评审时给出复现动作或时间点、可见问题、原因证据和修正办法。
+4. 按[验收指南](references/delivery-contract.md)选择运动、视觉、性能、交互与跨媒介证据。按需求交回可运行入口、源文件或成片。报告观察到的行为、已验证条件、未测边界。评审时给出复现动作或时间点、可见问题、原因证据和修正办法。
 
 ## 协作
 

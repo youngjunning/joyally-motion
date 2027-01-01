@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>潮间带 · Joyally Animation</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      background: #f6f6ee;
+      color: #123b3b;
+      font: 16px/1.55 system-ui, sans-serif;
+      max-width: 1190px;
+      padding: 3vw;
+    }
+    header,
+    .row,
+    nav,
+    section,
+    article,
+    footer,
+    label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      justify-content: space-between;
+    }
+    header {
+      padding-bottom: 18px;
+      border-bottom: 1px solid #c3d2ca;
+      letter-spacing: 2px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    header b {
+      background: #104c4d;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    button,
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select {
+      background: transparent;
+      cursor: pointer;
+      border: 1px solid #a7bcb3;
+      border-radius: 10px;
+      padding: 9px 13px;
+      white-space: nowrap;
+    }
+    button:hover,
+    select:hover {
+      background: #d7e6da;
+    }
+    :focus-visible {
+      outline: 3px solid #bc4813;
+      outline-offset: 3px;
+    }
+    button[aria-pressed='true'],
+    #play {
+      background: #104c4d;
+      color: white;
+      border-color: #104c4d;
+    }
+    nav {
+      margin: 24px 0 30px;
+      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+    }
+    nav button {
+      font-size: 15px;
+      padding: 9px 2px;
+    }
+    h1 {
+      font-size: clamp(28px, 3vw, 40px);
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    small {
+      color: #9d4116;
+      font: 600 15px monospace;
+    }
+    p {
+      margin: 6px 0 20px;
+      color: #445d5b;
+    }
+    section {
+      align-items: stretch;
+      gap: 18px;
+    }
+    figure {
+      margin: 0;
+      flex: 1;
+      min-width: 0;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+    }
+    .drag canvas {
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    figcaption {
+      font-weight: 600;
+      margin-top: 9px;
+    }
+    figcaption b {
+      margin-right: 10px;
+      color: #9d4116;
+    }
+    figure + figure b {
+      color: #006b59;
+    }
+    article {
+      margin: 24px 0 18px;
+      background: white;
+      padding: 18px;
+      border-radius: 16px;
+      gap: 16px;
+    }
+    label {
+      gap: 10px;
+      flex: 1;
+      white-space: nowrap;
+    }
+    input {
+      min-width: 48px;
+      width: 100%;
+      flex: 1;
+      accent-color: #136359;
+      cursor: pointer;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    #reading {
+      min-width: 70px;
+    }
+    footer {
+      font-size: 14px;
+      color: #406361;
+    }
+    @media (max-width: 950px) {
+      nav {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      article label:last-child {
+        flex-basis: 100%;
+      }
+    }
+    @media (max-width: 670px) {
+      section {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      nav {
+        margin: 12px 0;
+      }
+      nav button {
+        font-size: 14px;
+      }
+      article {
+        padding: 10px;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      header {
+        font-size: 11px;
+        padding: 8px 0;
+        letter-spacing: 1px;
+      }
+      p {
+        margin: 5px 0 12px;
+        font-size: 14px;
+      }
+      button,
+      select {
+        padding: 7px;
+      }
+      figcaption {
+        margin-top: 2px;
+        font-size: 14px;
+      }
+      footer {
+        gap: 6px;
+      }
+    }
+  </style>
+  <header>
+    <span><b>≈</b> JOYALLY ANIMATION</span>潮间带　/　运动实验室
+  </header>
+  <nav aria-label="选择实验"></nav>
+  <div class="row">
+    <small id="num"></small>
+    <h1></h1>
+  </div>
+  <p id="hint"></p>
+  <section>
+    <figure>
+      <canvas width="960" height="540" aria-describedby="bad"></canvas>
+      <figcaption><b>反例</b><span id="bad"></span></figcaption>
+    </figure>
+    <figure>
+      <canvas width="960" height="540" aria-describedby="good"></canvas>
+      <figcaption><b>修正</b><span id="good"></span></figcaption>
+    </figure>
+  </section>
+  <article>
+    <button id="play">播放</button>
+    <select id="speed" aria-label="播放速度"
+      ><option value=".25">¼ ×</option
+      ><option value=".5">½ ×</option
+      ><option value="1" selected>1 ×</option></select
+    >
+    <label
+      >时间<input type="range" id="time" min="0" max="4000" step="1"/><output id="clock"></output
+    ></label>
+    <label
+      ><span id="name"></span><input id="param" type="range"/><output id="reading"></output
+    ></label>
+  </article>
+  <footer>
+    <span>两幅画面同步取样 · 4 秒单次播放</span><a id="guide">专项指南 ↗</a
+    ><a href="lab.html">水轮与可逆开关 ↗</a>
+  </footer>
+  <script src="../scripts/motion.js"></script>
+  <script src="../scripts/scenes.js"></script>
+  <script src="paint.js"></script>
+  <script src="controls.js"></script>
+</html>

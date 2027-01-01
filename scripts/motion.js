@@ -4,9 +4,9 @@ const MotionSample = (() => {
     if (!Number.isFinite(t) || t < 0) throw new RangeError('Expected nonnegative seconds')
   }
   // Analytic critically damped spring. Retarget using the old pose at the event time.
-  function spring({x,v},target,t) {
+  function spring({x,v},target,t,k=23) {
     time(t)
-    const k=23, d=x-target, a=v+k*d, decay=Math.exp(-k*t)
+    const d=x-target, a=v+k*d, decay=Math.exp(-k*t)
     return {x:target+(d+a*t)*decay, v:(v-k*a*t)*decay}
   }
   function sample(seconds) {

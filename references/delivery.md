@@ -22,3 +22,13 @@ node -e "console.log(require('./scripts/motion.js').sample(12 / 24))"
 ```
 
 检查时先定位目标帧和相邻帧，再连放实际输出。仅取帧时标明尚未验收成片、声音和实际设备。
+
+## 实验室中的回弹
+
+[回弹实验](../assets/index.html#physics)的恢复系数设为 65%。首次回弹最高点是 1.32 秒，24 fps 下对应局部帧 31.68，最近的是零基帧 32。下例复用[视频检查](delivery-contract.md)的毫秒取整方法。第七段从全片零基帧 576 开始，故全片帧 608 最接近最高点。重新剪辑后须重算偏移。
+
+```sh
+node -e "const {pose}=require('./scripts/scenes'); for(const n of [31,32,33]) console.log(n,pose('physics',Math.round(n*1000/24)/1000,65).y)"
+```
+
+屏幕向下为正，三个球心纵坐标约为 144.596、144.442、145.156 px。离散样本通常不会正好落在解析极值 144.4 px。

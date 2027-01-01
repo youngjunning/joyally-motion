@@ -1,4 +1,4 @@
 interface:
   display_name: "Joyally Animation"
-  short_description: "设计、实现与评审网页交互动效、角色步态、机械和环境动画"
+  short_description: "设计、实现与评审界面交互、动态图形、角色、机械、环境、物理与特效动画"
   default_prompt: "用 $joyally-animation 分析动作的触发条件、受力与约束，制作能验证的动画并说明验收结果。"
