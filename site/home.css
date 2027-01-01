@@ -1,0 +1,538 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --ink: #103731;
+  --sea: #126451;
+  --muted: #465f56;
+  --rule: #c7d4c9;
+  --accent: #aa471e;
+  --paper: #f9f9f2;
+}
+body {
+  max-width: 1400px;
+  padding: 0 5%;
+  margin: auto;
+  font: 16px/1.65 system-ui, 'PingFang SC', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+h1,
+h2,
+h3,
+p,
+figure,
+ol {
+  margin: 0;
+}
+a,
+button {
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+a:hover,
+button:hover,
+summary:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid #a14316;
+  outline-offset: 4px;
+}
+header,
+footer,
+nav,
+.actions,
+.brand,
+.heading,
+.proof,
+figcaption,
+.eyebrow,
+#tasks,
+#copy {
+  display: flex;
+  align-items: center;
+}
+header,
+footer,
+.heading,
+.proof {
+  justify-content: space-between;
+}
+header {
+  height: 86px;
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  gap: 6px;
+  font: bold 29px Georgia, serif;
+  letter-spacing: -1.4px;
+}
+.brand em {
+  font-weight: 400;
+  color: var(--sea);
+}
+.brand img {
+  margin-right: 5px;
+}
+nav {
+  gap: clamp(18px, 3.5vw, 54px);
+  font-size: 15px;
+}
+#replay {
+  display: grid;
+  place-items: center;
+}
+section {
+  padding: 58px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.intro {
+  display: grid;
+  grid-template-columns: 46fr 54fr;
+  gap: 2%;
+  align-items: center;
+  padding: clamp(52px, 5vw, 86px) 0;
+}
+.eyebrow,
+code,
+#instruction {
+  font-family: ui-monospace, 'SFMono-Regular', monospace;
+}
+.eyebrow {
+  font-size: 14px;
+  gap: 12px;
+  color: var(--sea);
+  font-weight: 600;
+}
+.eyebrow i {
+  width: 27px;
+  height: 1px;
+  background: #ca693b;
+}
+h1 {
+  font-size: clamp(50px, 5.7vw, 86px);
+  letter-spacing: -0.049em;
+  line-height: 1.13;
+  margin: 19px 0 21px;
+  font-weight: 710;
+}
+h1 strong {
+  color: var(--sea);
+  font-weight: inherit;
+}
+h1 b {
+  color: #d8612b;
+}
+.lead {
+  color: var(--muted);
+  font-size: clamp(16px, 1.29vw, 19px);
+  max-width: 27em;
+  line-height: 1.85;
+}
+.actions {
+  gap: 27px;
+  margin-top: 30px;
+}
+.primary,
+#copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--sea);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 9px;
+}
+.primary:hover,
+#copy:hover {
+  background: #093c32;
+  color: white;
+}
+.primary:active,
+#copy:active {
+  background: #082923;
+}
+figure > svg {
+  display: block;
+  width: 100%;
+}
+figcaption {
+  font-size: 14px;
+  gap: 10px;
+  padding: 0 4%;
+  margin-top: 10px;
+}
+figcaption a {
+  margin-left: auto;
+}
+#replay {
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  line-height: 1;
+  font-size: 23px;
+  border: 1px solid #82978d;
+}
+#replay:hover {
+  background: #e1ece3;
+}
+h2 {
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-size: 21px;
+  line-height: 1.45;
+}
+.heading {
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 28px;
+}
+.heading p,
+li p,
+details p,
+.proof p,
+.scenes a,
+footer {
+  color: var(--muted);
+}
+.workbench {
+  display: grid;
+  grid-template-columns: clamp(200px, 20%, 260px) minmax(0, 1fr);
+  gap: 5%;
+}
+#domains {
+  counter-reset: row;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+#domains button {
+  counter-increment: row;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-align: left;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+#domains button:before {
+  content: counter(row, decimal-leading-zero);
+  font: 13px monospace;
+  opacity: 0.9;
+}
+#domains button:hover,
+#tasks button:hover {
+  background: #e9eee3;
+}
+#domains button[aria-pressed='true'] {
+  background: #d4eade;
+  color: #08473a;
+}
+#domains button[aria-pressed='true']:after {
+  content: '→';
+  margin-left: auto;
+}
+article {
+  min-width: 0;
+  border-left: 1px solid var(--rule);
+  padding-left: 6%;
+}
+#tasks {
+  gap: clamp(20px, 3.3vw, 55px);
+  border-bottom: 1px solid var(--rule);
+}
+#tasks button {
+  padding: 10px 4px 12px;
+  border-bottom: 3px solid transparent;
+}
+#tasks [aria-pressed='true'] {
+  color: var(--sea);
+  border-color: currentColor;
+}
+#problem {
+  margin: 24px 0 16px;
+  font-size: clamp(21px, 2vw, 29px);
+}
+.prompt {
+  padding: 24px 26px;
+  color: #f7f8ed;
+  background: #113c35;
+  border-radius: 14px;
+}
+#instruction {
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  margin-bottom: 19px;
+}
+#instruction:focus-visible {
+  outline-color: #fff;
+}
+#copy {
+  padding: 8px 14px;
+  gap: 7px;
+  color: #173b32;
+  background: #e2f5df;
+  font-size: 14px;
+}
+#copy:hover {
+  background: white;
+  color: #103731;
+}
+#result {
+  margin-left: 14px;
+  font-size: 14px;
+}
+.proof {
+  gap: 18px;
+  margin-top: 20px;
+  font-size: 15px;
+}
+.proof b {
+  color: var(--ink);
+  margin-right: 12px;
+}
+.proof a,
+.heading a,
+figcaption a {
+  white-space: nowrap;
+  color: var(--sea);
+}
+.proof a:hover,
+.heading a:hover,
+figcaption a:hover {
+  text-decoration: underline;
+}
+ol,
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+}
+ol {
+  list-style: none;
+  counter-reset: use;
+  padding: 0;
+  margin: 30px 0;
+}
+li {
+  counter-increment: use;
+}
+li h3:before {
+  content: counter(use, decimal-leading-zero);
+  margin-right: 12px;
+  color: var(--accent);
+  font: italic 22px Georgia, serif;
+}
+li p,
+details p {
+  margin-top: 10px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+code {
+  font-size: 0.94em;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 0;
+}
+details p {
+  max-width: 55em;
+}
+.scenes {
+  gap: 2%;
+}
+.scenes canvas {
+  width: 100%;
+  aspect-ratio: 1280/540;
+  border-radius: 10px;
+  vertical-align: top;
+  background: #eceee2;
+}
+.scenes b {
+  display: block;
+  font-size: 20px;
+  margin: 14px 0 3px;
+  color: var(--ink);
+}
+.scenes a {
+  font-size: 15px;
+  font-weight: 400;
+}
+.scenes a:hover b {
+  color: var(--accent);
+}
+footer {
+  padding: 26px 0 34px;
+  font-size: 14px;
+}
+@media (max-width: 950px) {
+  .wide {
+    display: none;
+  }
+  .workbench {
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 3%;
+  }
+  #domains button {
+    gap: 9px;
+    padding-left: 8px;
+  }
+  article {
+    padding-left: 4%;
+  }
+  .proof {
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  ol,
+  .scenes {
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 13px;
+    padding: 18px 0 12px;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  nav {
+    font-size: 14px;
+    gap: 20px;
+  }
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 38px 0;
+  }
+  h1 {
+    font-size: clamp(42px, 9.5vw, 58px);
+  }
+  .lead {
+    max-width: 100%;
+  }
+  .actions {
+    margin-top: 22px;
+    font-size: 15px;
+  }
+  figure {
+    max-width: 530px;
+    width: 100%;
+    margin: auto;
+  }
+  figcaption {
+    padding: 0;
+    margin: 0;
+  }
+  section {
+    padding: 36px 0;
+  }
+  #skills .heading {
+    display: block;
+  }
+  .heading p {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .heading {
+    margin-bottom: 19px;
+  }
+  .workbench {
+    display: block;
+  }
+  article {
+    border: 0;
+    padding: 0;
+  }
+  #domains {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+  #domains button {
+    font-size: 14px;
+    padding: 9px 0;
+    justify-content: center;
+    border: 1px solid var(--rule);
+  }
+  #domains button:before,
+  #domains button[aria-pressed='true']:after {
+    display: none;
+  }
+  #tasks {
+    justify-content: space-between;
+    gap: 0;
+  }
+  #tasks button {
+    padding: 9px 7px;
+  }
+  #problem {
+    margin-top: 20px;
+  }
+  .prompt {
+    padding: 17px;
+    font-size: 15px;
+  }
+  ol,
+  .scenes {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .heading a,
+  footer {
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+@media (max-width: 360px) {
+  #domains button {
+    font-size: 13px;
+  }
+  .actions {
+    gap: 18px;
+  }
+  .primary {
+    padding: 11px 16px;
+  }
+  #result {
+    display: block;
+    margin: 5px 0 0;
+  }
+  #result:empty {
+    display: none;
+  }
+  figcaption {
+    font-size: 13px;
+    gap: 6px;
+  }
+}

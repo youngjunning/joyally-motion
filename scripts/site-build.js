@@ -10,8 +10,23 @@ const output = (file, data) => {
 }
 const read = file => fs.readFileSync(path.join(source, file), 'utf8')
 fs.rmSync(dest, { recursive: true, force: true })
-for (const name of ['index.html', 'style.css', 'mark.svg', 'model.js', 'art.js', 'player.js'])
-  output(name, read('site/' + name).replaceAll('../assets/index.html', 'studies/index.html'))
+for (const name of [
+  'index.html',
+  'lab.html',
+  'home.js',
+  'home.css',
+  'style.css',
+  'mark.svg',
+  'model.js',
+  'art.js',
+  'player.js'
+])
+  output(
+    name,
+    read('site/' + name)
+      .replaceAll('../assets/index.html', 'studies/index.html')
+      .replaceAll('../scripts/', 'scripts/')
+  )
 for (const plate of ['water', 'meadow', 'path', 'hero', 'wildlife']) {
   const image = 'plates/' + plate + '.webp'
   output(image, fs.readFileSync(path.join(source, 'site', image)))
@@ -20,8 +35,12 @@ for (const name of ['motion.js', 'scenes.js']) output('scripts/' + name, read('s
 for (const name of ['paint.js', 'controls.js', 'index.html', 'lab.html']) {
   let data = read('assets/' + name)
   if (name === 'index.html')
-    data = data.replace('<a id="guide">专项指南 ↗', '<a href="/">返回场景实验 ↗')
-  if (name === 'controls.js') data = data.replace(/^.*\$\('#guide'\).href.*$/m, '')
+    data = data.replace('<a id="guide">专项指南 ↗', '<a id="guide" href="/#skills">返回技能指南 ↗')
+  if (name === 'controls.js')
+    data = data.replace(
+      "'../references/' + spec.id + '.md'",
+      `'/#skill-' + spec.id + '-' + encodeURIComponent(new URLSearchParams(location.search).get('task') || 'build')`
+    )
   if (name === 'lab.html')
     data = data.replace(
       '<main>',
@@ -30,7 +49,7 @@ for (const name of ['paint.js', 'controls.js', 'index.html', 'lab.html']) {
   output('studies/' + name, data)
 }
 if (
-  !read('dist/studies/index.html').includes('返回场景实验') ||
+  !read('dist/studies/index.html').includes('返回技能指南') ||
   read('dist/studies/controls.js').includes('references/')
 )
   throw Error('Check public study navigation')

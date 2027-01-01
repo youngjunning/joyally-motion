@@ -11,7 +11,94 @@ async function check(browser) {
   const button = name => p.getByRole('button', { name, exact: true })
   const img = () => p.locator('#view').evaluate(c => c.toDataURL())
   const slider = p.locator('[type=range]').first()
+  // The guide is the front door. Check task switching without touching the OS clipboard.
+  await p.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async text => {
+          if (window.denyCopy) throw Error('permission denied')
+          window.lastCopy = text
+        }
+      }
+    })
+  })
+  const lab = new URL('lab.html', base).href
   await p.goto(base)
+  await p
+    .locator('#domains button')
+    .first()
+    .waitFor()
+  assert.match(await p.title(), /技能/)
+  assert.equal(await p.locator('#view').count(), 0)
+  const domains = p.locator('#domains button')
+  const tasks = p.locator('#tasks button')
+  const keys = [
+    'ui',
+    'interaction',
+    'graphics',
+    'character',
+    'mechanical',
+    'environment',
+    'physics',
+    'fx'
+  ]
+  assert.equal(await domains.count(), keys.length)
+  assert.deepEqual(await tasks.allTextContents(), ['讲解', '设计', '实现', '排障', '评审'])
+  const snippets = new Set()
+  for (const [i, key] of keys.entries()) {
+    await domains.nth(i).click()
+    assert.equal(await domains.nth(i).getAttribute('aria-pressed'), 'true')
+    const example = new URL(await p.locator('#compare').getAttribute('href'))
+    assert.equal(example.hash, '#' + key)
+    assert.equal(example.pathname, '/studies/index.html')
+    for (let j = 0; j < 5; j++) {
+      await tasks.nth(j).click()
+      const text = await p.locator('#instruction').innerText()
+      assert.match(text, /^\$joyally-motion /)
+      assert.doesNotMatch(text, /undefined|\[object Object\]/)
+      snippets.add(text)
+    }
+  }
+  assert.equal(snippets.size, 40)
+  await button('角色动画').click()
+  await button('排障').click()
+  await p.reload()
+  await p.getByText('角色的脚踩地后仍在向前滑', { exact: true }).waitFor()
+  await button('复制指令').press('Enter')
+  assert.equal(await p.evaluate(() => window.lastCopy), await p.locator('#instruction').innerText())
+  await p.evaluate(() => {
+    window.denyCopy = true
+  })
+  await button('复制指令').click()
+  assert.equal(
+    await p.evaluate(() => getSelection().toString()),
+    await p.locator('#instruction').innerText()
+  )
+  for (const width of [320, 390, 768, 1366]) {
+    await p.setViewportSize({ width, height: 890 })
+    assert.ok(await p.evaluate(() => innerWidth >= document.documentElement.scrollWidth))
+  }
+  await p.locator('#compare').click()
+  await p.waitForSelector('#param')
+  assert.ok(p.url().endsWith('#character'))
+  await p.locator('#guide').click()
+  await p.waitForSelector('[data-key=character][aria-pressed=true]')
+  assert.equal(await button('排障').getAttribute('aria-pressed'), 'true')
+  await p.locator('#examples').scrollIntoViewIfNeeded()
+  await p.waitForFunction(() =>
+    Array.from(document.querySelectorAll('.scenes canvas')).every(c => c.width === 720)
+  )
+  await p
+    .locator('.scenes a')
+    .last()
+    .click()
+  await p.waitForSelector('[data-id=deer][aria-pressed=true]')
+  await p.locator('.brand').click()
+  await p
+    .locator('nav a')
+    .last()
+    .click()
+  assert.equal(p.url(), lab)
   await p.waitForSelector('[data-id=ducks][aria-pressed=true]')
   for (const width of [320, 390, 768, 1366]) {
     await p.setViewportSize({ width, height: 890 })
@@ -69,9 +156,16 @@ async function check(browser) {
     .locator('footer a')
     .first()
     .click()
+  await p.waitForSelector('[data-key=character][aria-pressed=true]')
+  for (const key of ['ducks', 'walk', 'deer']) {
+    await p.goto(new URL('#' + key, base).href)
+    await p.waitForSelector('[data-id=' + key + '][aria-pressed=true]')
+    assert.equal(p.url(), lab + '#' + key)
+  }
+  await p.goto(lab)
   await p.waitForSelector('[data-id=ducks][aria-pressed=true]')
   await p.emulateMedia({ reducedMotion: 'no-preference' })
-  await p.goto(new URL('#deer', base).href)
+  await p.goto(new URL('#deer', lab).href)
   await p.waitForSelector('[data-id=deer][aria-pressed=true]')
   await p.waitForFunction(() => +document.querySelector('input').value > 0)
   await p.emulateMedia({ reducedMotion: 'reduce' })
@@ -79,7 +173,7 @@ async function check(browser) {
   assert.deepEqual(errors, [])
   const failure = await browser.newPage()
   await failure.route('**/plates/hero.webp', route => route.abort())
-  await failure.goto(base)
+  await failure.goto(lab)
   await failure
     .getByRole('status')
     .filter({ hasText: '画面加载失败' })
@@ -104,7 +198,7 @@ async function check(browser) {
     'Passed',
     base,
     browser.version(),
-    '4 widths × 3 scenes, frame controls, overlay, playback, reduced motion, navigation'
+    '40 skill examples, clipboard + fallback, deep links, 4 widths × 3 scenes, frame controls, overlay, playback, reduced motion, navigation'
   )
 }
 ;(async () => {

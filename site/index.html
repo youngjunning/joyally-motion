@@ -2,89 +2,208 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Joyally Motion · 运动实验室</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Joyally Motion · AI 动效设计与实现技能</title>
     <meta
       name="description"
-      content="在湖岸边观察绿头鸭群游、小界走近与梅花鹿散步。慢放、逐帧、打开辅助线，探索角色和环境的运动规律。"
+      content="用 joyally-motion 设计、实现、排查和评审网页、App、游戏与视频动画。按八个专项选择任务，复制指令，在实验室比较调整前后的效果。"
     />
     <link rel="icon" href="mark.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script defer src="../scripts/motion.js"></script>
+    <script defer src="../scripts/scenes.js"></script>
     <script defer src="model.js"></script>
     <script defer src="art.js"></script>
-    <script defer src="player.js"></script>
+    <script defer src="home.js"></script>
   </head>
   <body>
     <header>
-      <a href="./index.html" class="brand"
-        ><img alt="" src="mark.svg" width="43" height="43" />Joyally <em>Motion</em></a
+      <a class="brand" href="./index.html"
+        ><img src="mark.svg" width="41" height="41" alt="" />Joyally <em>Motion</em></a
       >
-      <nav>
-        <a href="./index.html" aria-current="page">场景实验</a
-        ><a href="../assets/index.html">基础实验 <span>↗</span></a>
+      <nav aria-label="网站导航">
+        <a href="#skills">技能指南</a><a href="#usage">使用方法</a><a href="lab.html">运动实验室</a>
       </nav>
     </header>
-    <main id="scenes">
-      <div class="headline">
-        <h1>运动实验室</h1>
-        <span>湖畔观察手记　 /　 VOL. 01</span>
-      </div>
-      <section aria-label="场景播放器">
-        <div class="screen">
-          <div role="status" id="loading">正在载入湖畔画面…</div>
-          <canvas id="view" width="1280" height="540" role="img" aria-describedby="notes"></canvas>
-          <div class="plate">
-            <span id="number"></span>
-            <h2 id="subject"></h2>
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Agent Skill <i></i> joyally-motion</p>
+          <h1 id="title">让 AI 做出<br /><strong>自然的动效</strong><b>。</b></h1>
+          <p class="lead">
+            Joyally Motion 是给 AI 编程助手用的动画技能。<br
+              class="wide"
+            />从按钮回弹到角色步态，它能讲解原理、设计动作、编写代码，还能排查和评审已有动效。
+          </p>
+          <div class="actions">
+            <a class="primary" href="#skills"
+              >选择任务<svg
+                width="18"
+                height="18"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <path d="M10 2V17M3 10L10 17L17 10" /></svg></a
+            ><a href="#usage">如何使用</a>
           </div>
         </div>
-        <div class="toolbar" inert>
-          <button id="play" type="button" aria-label="播放"></button>
-          <button id="reset" aria-label="从头回放" title="从头回放">
-            <svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5.5 17M4 4V10H10" /></svg>
-          </button>
-          <output aria-live="off" id="time">0.00</output>
-          <input type="range" aria-label="播放位置" min="0" max="288" step="1" value="0" />
-          <span class="end">12.00 s</span>
-          <div class="steps">
-            <button aria-label="上一帧" title="上一帧">
-              <svg viewBox="0 0 24 24"><path d="M6 6V18M18 6L9 12L18 18Z" /></svg></button
-            ><button aria-label="下一帧" title="下一帧">
-              <svg viewBox="0 0 24 24"><path d="M18 6V18M6 6L15 12L6 18Z" /></svg>
-            </button>
-          </div>
-          <select aria-label="播放速度"
-            ><option value="0.25">0.25×</option
-            ><option value="0.5">0.5×</option
-            ><option value="1" selected>1.0×</option
-            ><option value="1.5">1.5×</option></select
+        <figure>
+          <svg
+            viewBox="0 0 600 356"
+            role="img"
+            aria-label="重力回弹示意图。小球加速下落，每次触地后的反弹高度逐渐降低。"
           >
-          <button id="guide" aria-pressed="false">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 3v18M19 3v18M3 6h18M3 18h18" />
-              <circle cx="12" cy="12" r="2.5" /></svg
-            >辅助线
-          </button>
+            <defs>
+              <radialGradient id="amber" cx=".31" cy=".23" r=".81">
+                <stop stop-color="#ffe9a3" />
+                <stop offset=".38" stop-color="#ffb447" />
+                <stop offset=".78" stop-color="#ed682c" />
+                <stop offset="1" stop-color="#b94323" />
+              </radialGradient>
+              <linearGradient id="air" x2="0" y2="1">
+                <stop stop-color="#0d8c76" stop-opacity=".18" />
+                <stop offset="1" stop-color="#0d8c76" stop-opacity="0" />
+              </linearGradient>
+              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+                <circle cx="9" cy="9" r=".85" fill="#6b978c" opacity=".47" />
+              </pattern>
+              <radialGradient id="fade">
+                <stop offset=".62" stop-color="white" />
+                <stop offset="1" stop-color="black" />
+              </radialGradient>
+              <mask id="mist"><rect width="600" height="356" fill="url(#fade)" /></mask>
+            </defs>
+            <rect width="600" height="356" fill="url(#dots)" mask="url(#mist)" />
+            <g fill="none" stroke="#7a988d" stroke-width="1">
+              <path
+                d="M16 309H584M37 58v233M32 58h10M32 291h10M52 58h79M269 193h70"
+                stroke-dasharray="3 4"
+              />
+              <path d="M22 309h556m-6 -4 6 4 -6 4" />
+            </g>
+            <path id="wash" fill="url(#air)" />
+            <path id="arc" stroke="#237360" stroke-width="2.1" fill="none" stroke-dasharray="5 4" />
+            <g id="ghosts"></g>
+            <g fill="#195049" font-family="Georgia,serif" font-style="italic" font-size="18">
+              <text x="11" y="179">h</text>
+              <text x="93" y="44">t = 0</text>
+              <text x="279" y="155">0.42 h</text>
+            </g>
+            <g font-size="14" fill="#42685e" font-family="monospace">
+              <text x="153" y="337">0.80s</text>
+              <text x="339" y="337">1.84s</text>
+              <text x="459" y="337">2.52s</text>
+            </g>
+            <ellipse id="shadow" cy="309" rx="24" ry="4" fill="#39422c" />
+            <circle id="ball" r="18" fill="url(#amber)" />
+          </svg>
+          <figcaption>
+            <button id="replay" type="button" aria-label="重播回弹示意" title="重播回弹示意">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                aria-hidden="true"
+              >
+                <path d="M4 10a8 8 0 1 1 1 6M4 4v6h6" />
+              </svg></button
+            ><span>重力与回弹</span><a href="../assets/index.html#physics">调节恢复系数</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section id="skills" aria-labelledby="guide">
+        <div class="heading">
+          <h2 id="guide">技能指南</h2>
+          <p>选择专项和任务，复制指令到已加载技能的 AI 助手。</p>
+        </div>
+        <div class="workbench">
+          <div id="domains" role="group" aria-label="动画专项"></div>
+          <article>
+            <div id="tasks" role="group" aria-label="任务类型"></div>
+            <h3 id="problem" aria-live="polite"></h3>
+            <div class="prompt">
+              <p id="instruction" tabindex="0"></p>
+              <button type="button" id="copy">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  aria-hidden="true"
+                >
+                  <rect x="8" y="8" width="13" height="13" rx="2" />
+                  <path d="M5 16H3V3H16V5" /></svg
+                >复制指令</button
+              ><span id="result" role="status"></span>
+            </div>
+            <div class="proof">
+              <p><b>验收要点</b><span id="criteria"></span></p>
+              <a id="compare" href="../assets/index.html#ui">对比调整前后</a>
+            </div>
+          </article>
+        </div>
+        <noscript>请启用 JavaScript 选择专项和复制指令，也可以直接阅读下方使用方法。</noscript>
+      </section>
+      <section id="usage" aria-labelledby="how">
+        <h2 id="how">如何使用</h2>
+        <ol>
+          <li>
+            <h3>确认技能已加载</h3>
+            <p>
+              在助手的技能列表里查找
+              <code>joyally-motion</code>。如果你已获得技能包，按助手的安装方式导入整个目录，保留
+              <code>SKILL.md</code> 和配套文件。
+            </p>
+          </li>
+          <li>
+            <h3>带上你的作品</h3>
+            <p>
+              复制上方指令，把示例换成自己的组件、场景或镜头。附上代码位置、参考图或录屏，标明问题出现的时间和需要保留的细节。
+            </p>
+          </li>
+          <li>
+            <h3>检查实际效果</h3>
+            <p>
+              在网页或 App
+              上试着中断、反向和连续操作。游戏与视频里，先按原速看节奏，再逐帧检查接触、遮挡和镜头衔接。
+            </p>
+          </li>
+        </ol>
+        <details
+          ><summary>如何与 Joyally Design、Joyally Video 配合？</summary>
+          <p>
+            用 Joyally Design 定下视觉层级、构图和反馈目的。用 Joyally Motion
+            处理状态变化、物体受力和角色动作。制作视频时，把动作关键帧和接触时刻交给 Joyally Video
+            安排镜头、剪辑和声画同步。单独做动效时可以只用 Motion。
+          </p></details
+        >
+      </section>
+      <section id="examples" aria-labelledby="cases">
+        <div class="heading">
+          <h2 id="cases">运动实验室</h2>
+          <a href="../assets/index.html">八组正反例</a>
+        </div>
+        <div class="scenes">
+          <a href="lab.html#ducks"
+            ><canvas aria-hidden="true"></canvas><b>绿头鸭群游</b>看尾迹如何留在划水的位置</a
+          >
+          <a href="lab.html#walk"
+            ><canvas aria-hidden="true"></canvas><b>小界走近</b>看最后两步如何减速并脚</a
+          >
+          <a href="lab.html#deer"
+            ><canvas aria-hidden="true"></canvas><b>梅花鹿散步</b>看四蹄如何交替承重</a
+          >
         </div>
       </section>
-      <div id="chooser" inert role="group" aria-label="选择观察对象">
-        <button data-id="ducks">
-          <canvas aria-hidden="true"></canvas><span>01<em>中华绿头鸭群游</em></span>
-        </button>
-        <button data-id="walk">
-          <canvas aria-hidden="true"></canvas><span>02<em>小界从远处走来</em></span>
-        </button>
-        <button data-id="deer">
-          <canvas aria-hidden="true"></canvas><span>03<em>梅花鹿散步</em></span>
-        </button>
-      </div>
-      <aside>
-        <h3>观察提示</h3>
-        <p id="notes"></p>
-      </aside>
     </main>
-    <footer>
-      <span>© 俊宁　·　Joyally Motion</span><a href="../assets/index.html">探索 8 组基础实验　↗</a>
-    </footer>
+    <footer><span>© 俊宁　·　Joyally Motion</span><a href="#">回到顶部</a></footer>
   </body>
 </html>

@@ -2,14 +2,20 @@
 
 网页里的按钮、湖边的水轮、视频中的同一滴水，都可以从触发条件、运动约束和可观察结果入手。这个仓库独立维护 [joyally-motion](SKILL.md)。可以单独用于动效设计、实现、排障和评审，也可与视觉设计和视频制作配合。
 
-## [运动实验室](https://motion.youngjunning.com)
+## [技能指南](https://motion.youngjunning.com/#skills)
 
-打开[中华绿头鸭群游](https://motion.youngjunning.com/#ducks)、[小界从远处走来](https://motion.youngjunning.com/#walk)或[梅花鹿散步](https://motion.youngjunning.com/#deer)。每段 12 秒，可暂停、变速、逐帧和显示辅助线。系统要求减少动态效果时从静止画面开始。直接打开 [site/index.html](site/index.html) 也能离线演示。
+在[官网](site/index.html)按专项和任务选择指令。讲解看原理，设计看时间安排，实现要可运行的效果，排障要复现与修复，评审要问题依据。把指令和实际材料交给装有技能的助手。例如[角色滑步排障](https://motion.youngjunning.com/#skill-character-fix)需要角色原画、发生滑步的时间和可运行入口。网站提供使用示例与验收方法，复制指令本身不会安装或运行技能。
+
+首页的专项名称与正反例共用同一份目录，回弹示意采用物理实验中的垂直运动模型。技能源码和私人配置不随静态站发布。
+
+## [运动实验室](https://motion.youngjunning.com/lab.html)
+
+打开[中华绿头鸭群游](https://motion.youngjunning.com/lab.html#ducks)、[小界从远处走来](https://motion.youngjunning.com/lab.html#walk)或[梅花鹿散步](https://motion.youngjunning.com/lab.html#deer)。每段 12 秒，可暂停、变速、逐帧和显示辅助线。系统要求减少动态效果时从静止画面开始。直接打开 [site/lab.html](site/lab.html) 也能离线演示。
 
 - [模型](site/model.js)按绝对秒数求值。[绘制](site/art.js)将[湖畔场景与角色图集](site/plates)分层。插画由 AI 参考用户提供的湖畔画面重新绘制，保留银蓝发、蓝星发饰和青绿绣衣，补画正面走姿。发布包不含原始截图或业务仓库文件。
 - 鸭群参考[绿头鸭的羽色特征](https://www.allaboutbirds.org/guide/Mallard/id/)，头颈绕领口转动，倒影随姿态变化，尾迹取样自先前的划水位置。小界用固定相机投影双腿，最后两步减速并脚。梅花鹿以三段腿骨和支撑期锁足行走。动作由程序驱动二维分层插画，水波是视觉近似，未模拟完整流体或布料。
 - 角色的橙点标支撑，白点标摆动。手机端跟随鹿群和鸭群裁切画面，量滑移时应相对地面参照。播放依赖浏览器绘制时钟，逐帧以 1/24 秒取样，高低帧率可共享相同时刻。
-- 运行 `node scripts/site-build.js` 重建可发布的 dist 目录。它只包括场景站、八组基础实验、旧水轮单项演示和静态站点配置。不要上传整个仓库。可在根目录运行 `python3 -m http.server 4357 --bind 127.0.0.1 --directory dist`，另一个终端按[检查环境](references/delivery-contract.md)准备 Chrome 和 playwright-core，运行 `node scripts/site-check.js`。发布后再以站点 URL 作为第一个参数回验。
+- 运行 `node scripts/site-build.js` 重建可发布的 dist 目录。它只包括技能首页、场景实验、八组基础实验、旧水轮单项演示和静态站点配置。不要上传整个仓库。可在根目录运行 `python3 -m http.server 4357 --bind 127.0.0.1 --directory dist`，另一个终端按[检查环境](references/delivery-contract.md)准备 Chrome 和 playwright-core，运行 `node scripts/site-check.js`。发布后再以站点 URL 作为第一个参数回验。
 - 发布时在 dist 目录确认 Vercel 项目 motion-youngjunning-com。按项目与域名核对部署，避免混用其他子站配置。GitHub Actions 检查模型和构建，网站另行部署。
 
 ## 八组正反例
