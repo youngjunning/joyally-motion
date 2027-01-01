@@ -2,6 +2,14 @@
 
 网页里的按钮、湖边的水轮、视频中的同一滴水，都可以从触发条件、运动约束和可观察结果入手。这个仓库独立维护 [joyally-motion](SKILL.md)。可以单独用于动效设计、实现、排障和评审，也可与视觉设计和视频制作配合。
 
+## 安装
+
+```sh
+npx skills add youngjunning/joyally-motion --skill joyally-motion
+```
+
+按提示选择宿主与安装范围。安装后可直接用 `$joyally-motion` 评审交互动效或设计物体运动。也可由 [Joyally Skills](https://github.com/youngjunning/joyally-skills) 按任务需要找到本技能。只做网页反馈或运动设计时无需安装视频工具。
+
 ## [技能指南](https://motion.youngjunning.com/#skills)
 
 在[官网](site/index.html)按专项和任务选择指令。讲解看原理，设计看时间安排，实现要可运行的效果，排障要复现与修复，评审要问题依据。把指令和实际材料交给装有技能的助手。例如[角色滑步排障](https://motion.youngjunning.com/#skill-character-fix)需要角色原画、发生滑步的时间和可运行入口。网站提供使用示例与验收方法，复制指令本身不会安装或运行技能。
