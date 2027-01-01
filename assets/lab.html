@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joyally Animation · 轮缘上的一滴水</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:4vh 16px;background:#f5f3eb;color:#193e39;font:16px/1.6 system-ui,sans-serif}
+main{max-width:880px;margin:auto}
+header,section,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+small,#clock{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.08em}
+small{color:#a24b2b}h1{font:600 clamp(26px,5vw,42px)/1.2 Georgia,serif;margin:8px 0 20px}
+p{margin:0;color:#42665c;font-size:15px}
+button{border:1px solid #98ada1;background:transparent;color:inherit;border-radius:100px;padding:8px 16px;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #b0512a;outline-offset:3px}
+#toggle{display:flex;align-items:center;gap:12px;border:0;padding:6px 0}
+.track{background:#9aaba1;padding:4px;width:58px;height:32px;border-radius:100px}
+[aria-checked=true] .track,#play{background:#15564c;color:white}
+#thumb{display:block;width:24px;height:24px;background:white;border-radius:50%;transform:translateX(26px)}
+figure{margin:0;border-radius:20px;overflow:hidden;background:#fffefa;border:1px solid #dbe0d6}
+canvas{display:block;width:100%}
+figcaption{padding:16px 22px}
+input{accent-color:#b1532a;width:100%;margin:20px 0;cursor:pointer}
+section{margin-top:18px;align-items:flex-start}section div{flex:1 1 280px;padding:0 16px;border-left:2px solid #c29368}
+#clock{font-size:15px}#read{font-variant-numeric:tabular-nums}
+@media(max-width:525px){body{padding-top:12px}h1{margin-bottom:4px}header{margin-bottom:12px;gap:4px}button{font-size:14px;padding:8px 13px}figcaption{padding:12px}.line{gap:6px}}
+</style>
+<main>
+<header><div><small>JOYALLY ANIMATION　/　01</small><h1>轮缘上的一滴水</h1></div>
+<button role="switch" aria-checked="true" id="toggle">显示轨迹<span class="track"><span id="thumb"></span></span></button></header>
+<figure><canvas width="1440" height="680" aria-label="水轮顺时针旋转，水滴沿轮顶切线飞出，加速下落，触水后产生波纹。"></canvas>
+<figcaption>
+<div class="line"><div class="line"><button id="play">播放</button><button data-t="0.5">时间过半</button><button data-t="1">触水</button><button data-t="1.25">波纹</button></div><span id="clock" aria-live="off"></span></div>
+<input type="range" id="seek" aria-label="场景时间，单位为秒" min="0" max="1.999" step="0.001" value=".5">
+<p id="read"></p>
+</figcaption></figure>
+<section><div><small>01　界面动效</small><p>连续点击「显示轨迹」。滑块保留当前速度，先制动再反向。系统开启减少动态效果时，滑块直接到位。</p></div>
+<div><small>02　场景动画</small><p>拖动时间轴。每个点间隔 0.1 秒，横向间距相等，纵向间距越来越大。示例忽略空气阻力。</p></div></section>
+</main>
+<script src="../scripts/motion.js"></script>
+<script>
+const {spring,sample}=MotionSample
+const $=id=>document.getElementById(id)
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const c=document.querySelector('canvas').getContext('2d')
+const dot=(x,y,r,color)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+function ring(x,y,r,color,w,h=r){
+  c.beginPath();c.ellipse(x,y,r,h,0,0,2*Math.PI);c.strokeStyle=color;c.lineWidth=w;c.stroke()
+}
+function line(x,y,u,v,color,w){
+  c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=w;c.stroke()
+}
+let t=.5,playing=false,ref=0,raf,move,goal=1,start=0,pose={x:1,v:0}
+function paint(){
+  const a=sample(t)
+  c.setTransform(2,0,0,2,0,0)
+  const sky=c.createLinearGradient(0,0,0,330)
+  sky.addColorStop(0,'#f0e4ca');sky.addColorStop(1,'#c2d6c7')
+  c.fillStyle=sky;c.fillRect(0,0,720,340)
+  dot(595,86,48,'#fff3cc')
+  for(let i=0;i<3;i++){
+    c.beginPath();c.moveTo(0,320)
+    for(let x=0;x<=720;x+=2)c.lineTo(x,164+i*45+25*Math.sin(.018*x+i)+8*Math.sin(x*.038+i)+4*Math.cos(.087*x))
+    c.lineTo(720,320);c.fillStyle=['#c6cdb6','#96b3a5','#669387'][i];c.fill()
+  }
+  c.save();c.translate(a.cx,a.cy);c.rotate(a.angle)
+  for(let i=0;i<12;i++){
+    c.rotate(Math.PI/6)
+    line(0,0,0,-110,'#774526',10);line(0,0,0,-110,'#cf8d4b',4)
+    line(-14,-109,14,-109,'#764628',8);line(-14,-111,14,-111,'#ebb775',3)
+  }
+  ring(0,0,98,'#644128',15);ring(0,0,99,'#b47741',10);ring(0,0,103,'#ebba77',2)
+  c.restore()
+  for(let i of [-1,1])line(a.cx,a.cy,a.cx+i*38,305,'#635542',19)
+  dot(a.cx,a.cy,23,'#644128');dot(a.cx,a.cy,17,'#d09a5a');dot(a.cx,a.cy,8,'#69523b')
+  c.fillStyle='#296963';c.fillRect(0,a.water,720,52)
+  for(let i=0;i<58;i++){
+    let x=i*173%720, y=292+i*17%46
+    line(x,y,x+12+i%36,y,'#75aca1',1.5)
+  }
+  if(goal) for(let i=0;i<=10;i++){
+    const p=sample(i/10)
+    dot(p.x,p.y,4,'#fff8e0');dot(p.x,p.y,2.5,'#99532d')
+  }
+  if(a.opacity){
+    c.globalAlpha=a.opacity;dot(a.x,a.y,10,'#fff8e0');dot(a.x,a.y,7,'#ce5223');dot(a.x-2,a.y-2,2,'white')
+  }
+  if(a.ripple){
+    const r=a.ripple
+    c.globalAlpha=1-r
+    ring(a.x,a.water+2,95*r,'#f6f6d4',3,18*r)
+    if(r>.17)ring(a.x,a.water+2,70*(r-.17),'#fffbea',2,13*(r-.17))
+  }
+  c.globalAlpha=1
+  $('clock').textContent=t.toFixed(3)+' s'
+  $('seek').value=t
+  $('read').textContent=t<1?'下落时间已过 '+Math.round(t*100)+'%，下落距离占总高度的 '+Math.round(t*t*100)+'%。':
+    t===1?'水滴刚触水，波纹从接触点开始扩散。':a.ripple?'波纹向外扩散，亮度逐渐降低。':'水面恢复平静。'
+}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='播放'}
+function tick(now){
+  t=((now-ref)/1000+2)%2;paint();raf=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{
+  if(playing)return stop()
+  playing=true;ref=performance.now()-t*1000;$('play').textContent='暂停'
+  raf=requestAnimationFrame(tick)
+}
+function seek(value){stop();t=Number(value);paint()}
+$('seek').oninput=e=>seek(e.target.value)
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>seek(b.dataset.t))
+function place(x){$('thumb').style.transform='translateX('+(26*x)+'px)'}
+function settle(){cancelAnimationFrame(move);pose={x:goal,v:0};place(goal)}
+function animate(now){
+  const elapsed=Math.max(0,(now-start)/1000)
+  if(elapsed>.55)return settle()
+  place(spring(pose,goal,elapsed).x);move=requestAnimationFrame(animate)
+}
+$('toggle').onclick=()=>{
+  const now=performance.now()
+  pose=spring(pose,goal,(now-start)/1000);start=now;goal=1-goal
+  $('toggle').setAttribute('aria-checked',String(!!goal));paint()
+  cancelAnimationFrame(move)
+  if(motion.matches)settle();else animate(now)
+}
+motion.onchange=()=>{if(motion.matches){stop();settle()}}
+document.onvisibilitychange=()=>{if(document.hidden){stop();settle()}}
+paint()
+</script>
+</html>
