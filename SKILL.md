@@ -14,7 +14,7 @@ metadata:
 
 ## 按问题取用
 
-交付整幅动态插画、选择实时或预渲染图层、组合视频与 Canvas 时，优先用 joyally-animated-illustration。单独调动作、相位、接触与节奏时留在 Motion。可交回带时刻的姿态、轨迹和验证样帧。
+交付整幅动态插画、选择实时或预渲染图层、组合视频与 Canvas 时，优先用 joyally-illust。单独调动作、相位、接触与节奏时留在 Motion。可交回带时刻的姿态、轨迹和验证样帧。
 
 解释物理感、动画十二原则、运动学、动力学或视觉感知时查[原理与反例](references/foundations.md)。技术选择、旧 joyally-motion 能力和 2D、3D、物理引擎接入见[选型矩阵](references/tool-matrix.md)。定位任务后按需读专项指南。组合场景按因果链串联，例如水轮带水、脱离、碰撞、飞沫和水波。
 
