@@ -1,6 +1,15 @@
-# Joyally Animation
+# Joyally Motion
 
-网页里的按钮、湖边的水轮、视频中的同一滴水，都可以从触发条件、运动约束和可观察结果入手。这个仓库独立维护 [joyally-animation](SKILL.md)。可以单独用于动效设计、实现、排障和评审，也可与视觉设计和视频制作配合。
+网页里的按钮、湖边的水轮、视频中的同一滴水，都可以从触发条件、运动约束和可观察结果入手。这个仓库独立维护 [joyally-motion](SKILL.md)。可以单独用于动效设计、实现、排障和评审，也可与视觉设计和视频制作配合。
+
+## [运动实验室](https://motion.youngjunning.com)
+
+打开[中华绿头鸭群游](https://motion.youngjunning.com/#ducks)、[小界从远处走来](https://motion.youngjunning.com/#walk)或[梅花鹿散步](https://motion.youngjunning.com/#deer)。每段 12 秒，可暂停、变速、逐帧和显示辅助线。系统要求减少动态效果时从静止画面开始。直接打开 [site/index.html](site/index.html) 也能离线演示。
+
+- [模型](site/model.js)按绝对秒数求值。[绘制](site/art.js)将静态山水、角色和前景分层。鸭群以错相划水带动尾迹，造型参考[绿头鸭的羽色特征](https://www.allaboutbirds.org/guide/Mallard/id/)。人物用固定相机投影脚底接触点。鹿群按左右前后足的相位、三段刚性腿骨和支撑期锁足实现风格化行走。它们是原创程序化运动示例，未使用产品源码、原图或录屏。
+- 角色的橙点标支撑，白点标摆动。手机端跟随鹿群和鸭群裁切画面，量滑移时应相对地面参照。播放依赖浏览器绘制时钟，逐帧以 1/24 秒取样，高低帧率可共享相同时刻。
+- 运行 `node scripts/site-build.js` 重建可发布的 dist 目录。它只包括场景站、八组基础实验、旧水轮单项演示和静态站点配置。不要上传整个仓库。可在根目录运行 `python3 -m http.server 4357 --bind 127.0.0.1 --directory dist`，另一个终端按[检查环境](references/delivery-contract.md)准备 Chrome 和 playwright-core，运行 `node scripts/site-check.js`。发布后再以站点 URL 作为第一个参数回验。
+- 发布时在 dist 目录确认 Vercel 项目 motion-youngjunning-com。按项目与域名核对部署，避免混用其他子站配置。GitHub Actions 检查模型和构建，网站另行部署。
 
 ## 八组正反例
 

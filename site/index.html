@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Joyally Motion · 运动实验室</title>
+    <meta
+      name="description"
+      content="在湖岸边观察绿头鸭群游、小界走近与梅花鹿散步。慢放、逐帧、打开辅助线，探索角色和环境的运动规律。"
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="model.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="player.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="./index.html" class="brand"
+        ><img alt="" src="mark.svg" width="43" height="43" />Joyally <em>Motion</em></a
+      >
+      <nav>
+        <a href="./index.html" aria-current="page">场景实验</a
+        ><a href="../assets/index.html">基础实验 <span>↗</span></a>
+      </nav>
+    </header>
+    <main id="scenes">
+      <div class="headline">
+        <h1>运动实验室</h1>
+        <span>湖畔观察手记　 /　 VOL. 01</span>
+      </div>
+      <section aria-label="场景播放器">
+        <div class="screen">
+          <canvas id="view" width="1280" height="540" role="img" aria-describedby="notes"></canvas>
+          <div class="plate">
+            <span id="number"></span>
+            <h2 id="subject"></h2>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button id="play" type="button" aria-label="播放"></button>
+          <button id="reset" aria-label="从头回放" title="从头回放">
+            <svg viewBox="0 0 24 24"><path d="M4 10A8 8 0 1 1 5.5 17M4 4V10H10" /></svg>
+          </button>
+          <output aria-live="off" id="time">0.00</output>
+          <input type="range" aria-label="播放位置" min="0" max="288" step="1" value="0" />
+          <span class="end">12.00 s</span>
+          <div class="steps">
+            <button aria-label="上一帧" title="上一帧">
+              <svg viewBox="0 0 24 24"><path d="M6 6V18M18 6L9 12L18 18Z" /></svg></button
+            ><button aria-label="下一帧" title="下一帧">
+              <svg viewBox="0 0 24 24"><path d="M18 6V18M6 6L15 12L6 18Z" /></svg>
+            </button>
+          </div>
+          <select aria-label="播放速度"
+            ><option value="0.25">0.25×</option
+            ><option value="0.5">0.5×</option
+            ><option value="1" selected>1.0×</option
+            ><option value="1.5">1.5×</option></select
+          >
+          <button id="guide" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 3v18M19 3v18M3 6h18M3 18h18" />
+              <circle cx="12" cy="12" r="2.5" /></svg
+            >辅助线
+          </button>
+        </div>
+      </section>
+      <div id="chooser" role="group" aria-label="选择观察对象">
+        <button data-id="ducks">
+          <canvas aria-hidden="true"></canvas><span>01<em>中华绿头鸭群游</em></span>
+        </button>
+        <button data-id="walk">
+          <canvas aria-hidden="true"></canvas><span>02<em>小界从远处走来</em></span>
+        </button>
+        <button data-id="deer">
+          <canvas aria-hidden="true"></canvas><span>03<em>梅花鹿散步</em></span>
+        </button>
+      </div>
+      <aside>
+        <h3>观察提示</h3>
+        <p id="notes"></p>
+      </aside>
+    </main>
+    <footer>
+      <span>© 俊宁　·　Joyally Motion</span><a href="../assets/index.html">探索 8 组基础实验　↗</a>
+    </footer>
+  </body>
+</html>

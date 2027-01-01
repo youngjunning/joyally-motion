@@ -1,12 +1,12 @@
 ---
-name: joyally-animation
-description: 设计、实现、调试和评审网页与 App 动效、交互过渡、动态图形、动态插画、角色步态、机械、环境、物理和特效动画。处理动画生硬、滑步、惯性、重力、穿模、循环跳帧等问题，支持实时界面与视频镜头中的物体运动。Use for UI animation, interaction animation, motion graphics, character, mechanical, environment, physics-based and FX animation, including legacy joyally-motion requests.
+name: joyally-motion
+description: 设计、实现、调试和评审网页与 App 动效、交互过渡、动态图形、动态插画、角色步态、机械、环境、物理和特效动画。处理动画生硬、滑步、惯性、重力、穿模、循环跳帧等问题，支持实时界面与视频镜头中的物体运动。Use for UI animation, interaction animation, motion graphics, character, mechanical, environment, physics-based and FX animation.
 metadata:
   author: 杨俊宁
   email: luozhu2021@gmail.com
 ---
 
-# Joyally Animation
+# Joyally Motion
 
 先判断用户要解释、设计方案、可运行实现、修复还是评审。只提问时直接解释。要求改动时从现有作品、运行入口和失败时刻开始，保留已认可的造型、构图与技术栈。用用户能观察的变化说明取舍。
 
@@ -24,6 +24,10 @@ metadata:
 | [环境动画](references/environment.md) | 风场、水面、云雾与空间层级 | [苇岸风速](assets/index.html#environment) |
 | [物理动画](references/physics.md) | 重力、惯性、碰撞、阻尼和流体 | [恢复系数](assets/index.html#physics) |
 | [特效动画](references/fx.md) | 粒子、光影、烟雾和事件同步 | [飞沫数量](assets/index.html#fx) |
+
+## 多角色场景
+
+可在[运动实验室](site/index.html)或[独立站](https://motion.youngjunning.com)查看三组场景，按[模型](site/model.js)与[绘制](site/art.js)分别排查。鸭群看相位、吃水和尾迹，小界走近看透视和落脚点，梅花鹿看前后肢关节与支撑脚。用时间轴或逐帧按钮回到可疑时刻，开启辅助线。窄屏会跟随群体裁切，测量前消除相机位移。按物种和视角重新标定，示例参数只用于演示。
 
 ## 分清谁在动
 
