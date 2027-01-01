@@ -35,11 +35,12 @@ for (const name of ['motion.js', 'scenes.js']) output('scripts/' + name, read('s
 for (const name of ['paint.js', 'controls.js', 'index.html', 'lab.html']) {
   let data = read('assets/' + name)
   if (name === 'index.html')
-    data = data.replace('<a id="guide">专项指南 ↗', '<a id="guide" href="/#skills">返回技能指南 ↗')
+    data = data.replace('<a id="guide">专项指南 ↗', '<a id="guide" hidden>返回技能指南 ↗')
   if (name === 'controls.js')
     data = data.replace(
       "'../references/' + spec.id + '.md'",
-      `'/#skill-' + spec.id + '-' + encodeURIComponent(new URLSearchParams(location.search).get('task') || 'build')`
+      `'/#skill-' + spec.id + '-' + encodeURIComponent(new URLSearchParams(location.search).get('task') || 'build')
+  $('#guide').hidden = false`
     )
   if (name === 'lab.html')
     data = data.replace(

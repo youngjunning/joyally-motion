@@ -78,9 +78,25 @@ async function check(browser) {
     await p.setViewportSize({ width, height: 890 })
     assert.ok(await p.evaluate(() => innerWidth >= document.documentElement.scrollWidth))
   }
-  await p.locator('#compare').click()
+  // Hold the study script until we have checked the pre-hydration navigation.
+  let unblock
+  const ready = new Promise(resolve => {
+    unblock = resolve
+  })
+  await p.route(
+    '**/studies/controls.js',
+    async route => {
+      await ready
+      await route.continue()
+    },
+    { times: 1 }
+  )
+  await p.locator('#compare').click({ noWaitAfter: true })
   await p.waitForSelector('#param')
   assert.ok(p.url().endsWith('#character'))
+  assert.equal(await p.locator('#guide').isVisible(), false)
+  unblock()
+  await p.waitForSelector('#guide[href]')
   await p.locator('#guide').click()
   await p.waitForSelector('[data-key=character][aria-pressed=true]')
   assert.equal(await button('排障').getAttribute('aria-pressed'), 'true')
