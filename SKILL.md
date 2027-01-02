@@ -16,6 +16,10 @@ metadata:
 
 可以把 [Motion Prompt 动作词典](references/motion-prompt.md)当作外部检索入口。它适合先看样例、确认名称和编号，再把选中的运动映射到当前项目。词典样例不是生产实现或验收证据，移植代码时必须读取指定条目的规格和 `kit`，并保留上游的 MIT 署名行。若用户只描述“想要类似这种效果”而没有选定条目，先让用户从 Gallery 选择，或列出按场景检索得到的候选，不要只凭名称猜代码。
 
+### VibeCoding 交互指令
+
+用户给出悬浮、磁吸、流光、景深、涟漪或 3D 转向等关键词时，使用 [VibeCoding 交互指令](references/vibe-coding-interactions.md)把视觉意图写成触发、状态、运动反馈、光影、空间层次和物理参数。它是实现任务的指令模板，不替代真实项目的运行验证。未知的第二种效果仍先取得画面、字幕或可运行入口，再补入词典。
+
 ## 按问题取用
 
 交付整幅动态插画、选择实时或预渲染图层、组合视频与 Canvas 时，优先用 joyally-illust。单独调动作、相位、接触与节奏时留在 Motion。可交回带时刻的姿态、轨迹和验证样帧。
@@ -26,6 +30,7 @@ metadata:
 | --- | --- | --- |
 | [界面动画](references/ui.md) | 按钮、弹窗、导航与数字反馈 | [弹簧频率](assets/index.html#ui) |
 | [交互动画](references/interaction.md) | 抓取、滚动、手势和跟随 | [抓取偏移](assets/index.html#interaction) |
+| [VibeCoding 交互指令](references/vibe-coding-interactions.md) | 悬浮、磁吸、流光、景深、涟漪和 3D 转向 | [交互实验](assets/index.html#interaction) |
 | [动态图形](references/graphics.md) | Logo、文字、图表与品牌节拍 | [入场间隔](assets/index.html#graphics) |
 | [角色动画](references/character.md) | 骨架、重心、步态和滑步 | [沙鸟步幅](assets/index.html#character) |
 | [机械动画](references/mechanical.md) | 枢轴、传动与限位 | [水轮转速](assets/index.html#mechanical) |
