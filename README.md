@@ -1,5 +1,7 @@
 # Joyally Motion
 
+[独立版本与更新记录](CHANGELOG.md) · [统一技能目录](https://github.com/youngjunning/joyally-skills)
+
 网页里的按钮、湖边的水轮、视频中的同一滴水，都可以从触发条件、运动约束和可观察结果入手。这个仓库独立维护 [joyally-motion](SKILL.md)。可以单独用于动效设计、实现、排障和评审，也可与视觉设计和视频制作配合。
 
 ## 安装
