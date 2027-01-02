@@ -9,17 +9,33 @@ let current,
   ms,
   raf = null,
   last,
-  grip = null
+  grip = null,
+  held = null
+const query = new URLSearchParams(location.search)
+function startValue(key, min, max, fallback) {
+  const raw = query.get(key)
+  return /^\d+$/.test(raw) && +raw >= min && +raw <= max ? +raw : fallback
+}
+function sample(good) {
+  const manual = grip || held
+  return manual
+    ? drag(manual.pointer, manual.offset, good)
+    : pose(current.id, ms / 1000, +param.value, good)
+}
 function redraw() {
   time.value = Math.round(ms)
   $('#clock').textContent = (ms / 1000).toFixed(3) + ' s'
   $('#reading').textContent = param.value + ' ' + current.unit
+  if (current.id === 'interaction') {
+    const pointer = sample(true).pointer
+    $('#pointer').value = Math.round(pointer)
+    $('#position').textContent = Math.round(pointer) + ' px'
+    const status = grip ? '拖动中' : held ? '已定位' : '演示中'
+    const message = status + ' · 偏移 ' + Math.round(grip?.offset ?? held?.offset ?? +param.value) + ' px'
+    if ($('#offset').textContent !== message) $('#offset').textContent = message
+  }
   canvases.forEach((canvas, index) => {
-    const good = index === 1
-    const state = grip
-      ? drag(grip.pointer, grip.offset, good)
-      : pose(current.id, ms / 1000, +param.value, good)
-    paint(canvas, current.id, state)
+    paint(canvas, current.id, sample(index === 1))
   })
 }
 function pause() {
@@ -40,7 +56,9 @@ function release() {
 }
 function select(spec) {
   release()
+  held = null
   current = spec
+  $('#manual').hidden = spec.id !== 'interaction'
   ms = {
     ui: 480,
     interaction: 450,
@@ -48,7 +66,7 @@ function select(spec) {
     character: 185,
     mechanical: 350,
     environment: 300,
-    physics: 400,
+    physics: startValue('ms', 0, 4000, 400),
     fx: 720
   }[spec.id]
   pause()
@@ -63,7 +81,7 @@ function select(spec) {
   $('#guide').href = '../references/' + spec.id + '.md'
   param.min = spec.min
   param.max = spec.max
-  param.value = spec.value
+  param.value = spec.id === 'physics' ? startValue('e', spec.min, spec.max, spec.value) : spec.value
   redraw()
 }
 catalog.forEach(spec => {
@@ -84,6 +102,7 @@ route()
 play.onclick = () => {
   if (raf !== null) return pause()
   release()
+  held = null
   if (ms >= 4000) ms = 0
   last = performance.now()
   play.textContent = '暂停'
@@ -91,11 +110,28 @@ play.onclick = () => {
 }
 time.oninput = () => {
   release()
+  held = null
   ms = Number(time.value)
   pause()
   redraw()
 }
+function place(pointer) {
+  pause()
+  const offset = Math.round(grip?.offset ?? held?.offset ?? +param.value)
+  release()
+  param.value = offset
+  held = { pointer: Math.max(0, Math.min(480, pointer)), offset }
+  redraw()
+}
+$('#pointer').oninput = e => place(+e.target.value)
+$('#left').onclick = () => place(+$('#pointer').value - 12)
+$('#right').onclick = () => place(+$('#pointer').value + 12)
+$('#reset').onclick = () => {
+  held = null
+  cancel()
+}
 param.oninput = () => {
+  if (held) held.offset = +param.value
   release()
   redraw()
 }
@@ -118,7 +154,7 @@ for (const [i, canvas] of canvases.entries()) {
   canvas.onpointerdown = e => {
     if (current.id !== 'interaction' || grip || e.button !== 0) return
     const { x, y } = local(e)
-    const center = pose(current.id, ms / 1000, +param.value, i === 1).x
+    const center = sample(i === 1).x
     if (Math.abs(x - center) > 44 || Math.abs(y - 135) > 32) return
     pause()
     canvas.setPointerCapture(e.pointerId)
@@ -130,7 +166,10 @@ for (const [i, canvas] of canvases.entries()) {
     grip.pointer = local(e).x
     redraw()
   }
-  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = e => {
+  canvas.onpointerup = e => {
+    if (grip?.id === e.pointerId) place(local(e).x)
+  }
+  canvas.onpointercancel = canvas.onlostpointercapture = e => {
     if (grip?.id === e.pointerId) cancel()
   }
 }

@@ -1,5 +1,9 @@
 # Joyally Motion 更新记录
 
+## v0.2.0
+
+官网回弹图新增参数、时间定位与指令联动。抓取实验支持保留落点和非拖动操作。补充物理校准、交互接管与减少动态效果的验收方法。
+
 ## v0.1.0
 
 本仓开始独立发布。完整变更按版本保存在 [GitHub Releases](https://github.com/youngjunning/joyally-motion/releases)。同一仓库的技能共用仓库版本，许可与安装路径保持原约定。

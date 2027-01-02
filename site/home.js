@@ -11,8 +11,8 @@
     interaction: [
       '从任意位置拖动卡片',
       '抓住卡片边缘时卡片突然居中',
-      '保留按下点与卡片原点的偏移，处理越界、松手和取消',
-      '从四角分别拖动，抓取点始终跟手，取消后不会继续移动。'
+      '保留抓取偏移，处理越界、松手与取消，提供点按和键盘操作',
+      '在活动范围内抓取点跟手。松手保留结果，取消恢复上次位置，点按和键盘可达同一目标。'
     ],
     graphics: [
       '让五列数据依次入场',
@@ -41,8 +41,8 @@
     physics: [
       '让小球落地后逐次回弹',
       '小球像在匀速折返，缺少重量',
-      '按重力计算下落轨迹，碰撞时用恢复系数计算反弹速度',
-      '触地前帧间距增大，最高点附近减小，反弹高度逐次降低。'
+      '在静止水平地面、忽略空气阻力的条件下按重力计算轨迹，用恢复系数计算反弹速度，标出首次触地与回弹峰值',
+      '同一重力下从静止落下，首次回升高度与落差之比应为恢复系数的平方。'
     ],
     fx: [
       '水滴触水时溅出飞沫',
@@ -148,9 +148,19 @@
     $('problem').textContent =
       task === 'explain' ? questions[topic] : detail[task === 'fix' ? 1 : 0]
     $('instruction').textContent = '$joyally-motion ' + tasks[task][1](detail)
+    if (topic === 'physics') {
+      const e = Number($('elasticity').value) / 100
+      const ratio = Number((e * e * 100).toFixed(2))
+      $('instruction').textContent +=
+        ' 复验条件为落差 160 px、初速为零、重力加速度 500 px/s²、恢复系数 ' +
+        e.toFixed(2) + '。核对 0.800 秒首次触地、' + (0.8 * (1 + e)).toFixed(3) +
+        ' 秒达到首次回弹峰值，高度为初始落差的 ' + ratio + '%。'
+    }
     $('criteria').textContent = detail[3]
     const comparison = new URL($('compare').href)
     comparison.searchParams.set('task', task)
+    if (topic === 'physics') comparison.searchParams.set('e', $('elasticity').value)
+    else comparison.searchParams.delete('e')
     comparison.hash = topic
     $('compare').href = comparison.href
     $('result').textContent = ''
@@ -167,6 +177,14 @@
   }
   route()
   window.addEventListener('hashchange', route)
+  document.querySelector('a[href="#skill-physics-build"]').onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (location.hash !== '#skill-physics-build') history.pushState(null, '', '#skill-physics-build')
+    route()
+    $('instruction').focus({ preventScroll: true })
+    $('instruction').scrollIntoView({ block: 'center' })
+  }
   $('copy').onclick = async () => {
     const node = $('instruction'),
       token = ++revision
@@ -180,75 +198,96 @@
       $('result').textContent = '已选中，请手动复制'
     }
   }
-  // Plot the same vertical positions as the physics study, with horizontal time.
-  const point = t => [
-    45 + 167 * Math.min(t, 2.96) + 20 * (1 - Math.exp(-8.35 * Math.max(0, t - 2.96))),
-    291 + (Studies.pose('physics', t, 65).y - 212) * 1.45
-  ]
-  const path = Array.from({ length: 381 }, (_, i) => point(i / 100).join(',')).join('L')
-  $('arc').setAttribute('d', 'M' + path)
-  $('wash').setAttribute('d', 'M' + path + 'V291H45Z')
-  for (const t of [
-    0,
-    0.16,
-    0.32,
-    0.48,
-    0.64,
-    0.8,
-    0.96,
-    1.12,
-    1.28,
-    1.44,
-    1.6,
-    1.76,
-    1.84,
-    2.08,
-    2.32,
-    2.516,
-    2.72,
-    2.96
-  ]) {
-    const [x, y] = point(t)
-    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
-    for (const [key, value] of Object.entries({
-      cx: x,
-      cy: y,
-      r: 18,
-      fill: '#81c6ad',
-      'fill-opacity': 0.19,
-      stroke: '#428675',
-      'stroke-opacity': 0.65
-    }))
-      dot.setAttribute(key, value)
-    $('ghosts').append(dot)
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const elasticity = $('elasticity')
+  const instant = $('instant')
+  let frame = null
+  let elapsed = 480
+  let peakSelected = false
+  const peakTime = () => 800 + 8 * Number(elasticity.value)
+  function point(ms) {
+    const { y } = Studies.pose('physics', ms / 1000, Number(elasticity.value))
+    return [45 + 0.13 * ms, 291 + (y - 212) * 1.45]
   }
-  function draw(t) {
-    const [x, y] = point(t)
+  function plot() {
+    const factor = Number(elasticity.value) / 100
+    const height = Number((factor * factor * 100).toFixed(2)) + '%'
+    $('ratio').textContent = height
+    $('factor').textContent = factor.toFixed(2)
+    elasticity.setAttribute('aria-valuetext', factor.toFixed(2) + '，首次回升 ' + height)
+    const [px, py] = point(peakTime())
+    const label = $('peakLabel')
+    label.setAttribute('x', px)
+    label.setAttribute('y', py - 32)
+    label.textContent = height
+    const path = Array.from({ length: 401 }, (_, i) => point(i * 10).join(',')).join('L')
+    $('arc').setAttribute('d', 'M' + path)
+    $('wash').setAttribute('d', 'M' + path + 'V291H45Z')
+    const ghosts = $('ghosts')
+    ghosts.replaceChildren()
+    for (let t = 0; t <= 4000; t += 200) {
+      const [x, y] = point(t)
+      const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+      dot.setAttribute('cx', x)
+      dot.setAttribute('cy', y)
+      dot.setAttribute('r', 13)
+      ghosts.append(dot)
+    }
+  }
+  function draw(ms) {
+    elapsed = Math.round(Math.min(4000, Math.max(0, ms)))
+    const [x, y] = point(elapsed)
     $('ball').setAttribute('cx', x)
     $('ball').setAttribute('cy', y)
     $('shadow').setAttribute('cx', x)
     $('shadow').setAttribute('opacity', 0.04 + 0.29 * ((y - 59) / 232) ** 3)
+    instant.value = elapsed
+    const text = (elapsed / 1000).toFixed(3) + ' s'
+    instant.setAttribute('aria-valuetext', text)
+    $('seconds').textContent = text
+    const link = new URL($('investigate').href)
+    link.searchParams.set('e', elasticity.value)
+    link.searchParams.set('ms', elapsed)
+    $('investigate').href = link.href
   }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let frame
-  function replay() {
+  function stop() {
     cancelAnimationFrame(frame)
-    const start = performance.now()
+    frame = null
+    $('replay').textContent = elapsed === 4000 ? '重播' : elapsed ? '继续' : '播放'
+  }
+  function seek(ms, peak = false) {
+    peakSelected = peak
+    draw(ms)
+    stop()
+  }
+  function toggle() {
+    if (frame !== null) return stop()
+    peakSelected = false
+    const start = performance.now() - (elapsed === 4000 ? 0 : elapsed)
+    $('replay').textContent = '暂停'
     function move(now) {
-      const t = Math.max(0, (now - start) / 1000)
-      draw(Math.min(3.8, t))
-      if (t < 3.8) frame = requestAnimationFrame(move)
+      draw(now - start)
+      if (elapsed < 4000) frame = requestAnimationFrame(move)
+      else stop()
     }
     frame = requestAnimationFrame(move)
   }
-  $('replay').onclick = replay
-  draw(0.48)
-  if (!reduced.matches) replay()
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) {
-      cancelAnimationFrame(frame)
-      draw(0.48)
-    }
+  $('replay').onclick = toggle
+  $('peak').onclick = () => seek(peakTime(), true)
+  $('impact').onclick = () => seek(800)
+  instant.oninput = () => seek(Number(instant.value))
+  elasticity.oninput = () => {
+    plot()
+    if (topic === 'physics') show()
+    seek(peakSelected ? peakTime() : elapsed, peakSelected)
+  }
+  plot()
+  seek(0)
+  if (reduced.matches) seek(peakTime(), true)
+  else if (!location.hash) toggle()
+  reduced.addEventListener('change', stop)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop()
   })
   async function preview() {
     try {

@@ -50,7 +50,11 @@
             ><a href="#usage">如何使用</a>
           </div>
         </div>
-        <figure>
+        <figure id="bounce">
+          <div class="measure">
+            <strong>重力与回弹</strong>
+            <span>首次回升至原高的 <b id="ratio"></b></span>
+          </div>
           <svg
             viewBox="0 0 600 356"
             role="img"
@@ -79,7 +83,7 @@
             <rect width="600" height="356" fill="url(#dots)" mask="url(#mist)" />
             <g fill="none" stroke="#7a988d" stroke-width="1">
               <path
-                d="M16 309H584M37 58v233M32 58h10M32 291h10M52 58h79M269 193h70"
+                d="M16 309H584M37 58v233M32 58h10M32 291h10M52 58h79"
                 stroke-dasharray="3 4"
               />
               <path d="M22 309h556m-6 -4 6 4 -6 4" />
@@ -90,30 +94,35 @@
             <g fill="#195049" font-family="Georgia,serif" font-style="italic" font-size="18">
               <text x="11" y="179">h</text>
               <text x="93" y="44">t = 0</text>
-              <text x="279" y="155">0.42 h</text>
+              <text id="peakLabel" text-anchor="middle"></text>
             </g>
             <g font-size="14" fill="#42685e" font-family="monospace">
-              <text x="153" y="337">0.80s</text>
-              <text x="339" y="337">1.84s</text>
-              <text x="459" y="337">2.52s</text>
+              <text x="45" y="337">0</text>
+              <text x="175" y="337" text-anchor="middle">1 s</text>
+              <text x="305" y="337" text-anchor="middle">2 s</text>
+              <text x="435" y="337" text-anchor="middle">3 s</text>
+              <text x="565" y="337" text-anchor="middle">4 s</text>
             </g>
             <ellipse id="shadow" cy="309" rx="24" ry="4" fill="#39422c" />
             <circle id="ball" r="18" fill="url(#amber)" />
           </svg>
           <figcaption>
-            <button id="replay" type="button" aria-label="重播回弹示意" title="重播回弹示意">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.9"
-                aria-hidden="true"
-              >
-                <path d="M4 10a8 8 0 1 1 1 6M4 4v6h6" />
-              </svg></button
-            ><span>重力与回弹</span><a href="../assets/index.html#physics">调节恢复系数</a>
+            <div class="tune">
+              <label for="elasticity">恢复系数</label>
+              <input type="range" id="elasticity" min="20" max="85" value="65" />
+              <output for="elasticity" id="factor"></output>
+            </div>
+            <div class="tune">
+              <button id="replay" type="button">播放</button>
+              <input type="range" id="instant" min="0" max="4000" step="1" aria-label="回弹时间" />
+              <span id="seconds"></span>
+            </div>
+            <div class="landmarks">
+              <button id="impact" type="button">首次触地</button>
+              <button id="peak" type="button">最高点</button>
+              <a href="#skill-physics-build">生成指令</a>
+              <a id="investigate" href="../assets/index.html#physics">对比实验 ↗</a>
+            </div>
           </figcaption>
         </figure>
       </section>

@@ -16,7 +16,7 @@ npx skills add youngjunning/joyally-motion --skill joyally-motion
 
 在[官网](site/index.html)按专项和任务选择指令。讲解看原理，设计看时间安排，实现要可运行的效果，排障要复现与修复，评审要问题依据。把指令和实际材料交给装有技能的助手。例如[角色滑步排障](https://motion.youngjunning.com/#skill-character-fix)需要角色原画、发生滑步的时间和可运行入口。网站提供使用示例与验收方法，复制指令本身不会安装或运行技能。
 
-首页的专项名称与正反例共用同一份目录，回弹示意采用物理实验中的垂直运动模型。技能源码和私人配置不随静态站发布。
+首页的专项名称与正反例共用同一份目录，[回弹图](https://motion.youngjunning.com/#bounce)可以调整恢复系数、定位首次触地与峰值，带入对比实验或生成含校准值的指令。抓取实验支持保留落点、取消恢复、单击移动和键盘定位。技能源码和私人配置不随静态站发布。
 
 ## [运动实验室](https://motion.youngjunning.com/lab.html)
 

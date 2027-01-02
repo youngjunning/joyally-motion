@@ -144,6 +144,9 @@
       accent-color: #136359;
       cursor: pointer;
     }
+    #manual { margin: 18px 0; }
+    #manual label { display: grid; grid-template-columns: auto minmax(55px, 1fr) 60px; }
+    input[type=range] { min-height: 36px; }
     output {
       font-variant-numeric: tabular-nums;
       font-size: 14px;
@@ -221,6 +224,14 @@
       <figcaption><b>修正</b><span id="good"></span></figcaption>
     </figure>
   </section>
+  <div id="manual" hidden>
+    <label>抓取点位置<input id="pointer" type="range" min="0" max="480" aria-label="抓取点位置" /><span id="position"></span></label>
+    <div class="row">
+      <button id="left">向左</button><button id="right">向右</button>
+      <button id="reset">回到演示</button>
+      <span id="offset" role="status"></span>
+    </div>
+  </div>
   <article>
     <button id="play">播放</button>
     <select id="speed" aria-label="播放速度"
@@ -229,7 +240,7 @@
       ><option value="1" selected>1 ×</option></select
     >
     <label
-      >时间<input type="range" id="time" min="0" max="4000" step="1"/><output id="clock"></output
+      >时间<input type="range" aria-label="演示时间" id="time" min="0" max="4000" step="1"/><span id="clock"></span
     ></label>
     <label
       ><span id="name"></span><input id="param" type="range"/><output id="reading"></output

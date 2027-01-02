@@ -167,25 +167,82 @@ figure > svg {
   display: block;
   width: 100%;
 }
-figcaption {
-  font-size: 14px;
-  gap: 10px;
-  padding: 0 4%;
-  margin-top: 10px;
+#bounce {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
 }
-figcaption a {
-  margin-left: auto;
+#ghosts {
+  fill: #81c6ad;
+  fill-opacity: .19;
+  stroke: #428675;
+  stroke-opacity: .65;
+}
+.measure, .landmarks, .tune {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.measure, .landmarks {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.measure strong {
+  font-size: 18px;
+}
+#ratio {
+  color: var(--accent);
+  font-size: 18px;
+}
+figcaption {
+  display: block;
+  font-size: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.tune {
+  display: grid;
+  grid-template-columns: 4.25em 1fr 4.4em;
+}
+.tune input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  height: 40px;
+  accent-color: var(--sea);
+  cursor: pointer;
+}
+#instant {
+  accent-color: var(--accent);
+}
+.tune span, .tune output {
+  text-align: right;
 }
 #replay {
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  line-height: 1;
-  font-size: 23px;
-  border: 1px solid #82978d;
+  background: var(--sea);
+  color: white;
+  height: 36px;
+  border-radius: 7px;
 }
-#replay:hover {
-  background: #e1ece3;
+.landmarks button, .landmarks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #9aafa5;
+}
+.landmarks a {
+  color: var(--sea);
+}
+@media (max-width: 420px) {
+  .landmarks, .measure {
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .measure strong, #ratio {
+    font-size: 15px;
+  }
 }
 h2 {
   font-size: clamp(28px, 2.5vw, 38px);

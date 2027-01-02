@@ -29,6 +29,10 @@ metadata:
 | [物理动画](references/physics.md) | 重力、惯性、碰撞、阻尼和流体 | [恢复系数](assets/index.html#physics) |
 | [特效动画](references/fx.md) | 粒子、光影、烟雾和事件同步 | [飞沫数量](assets/index.html#fx) |
 
+## 物理感与可用性
+
+先判断物体受力还是用户接管。落地看接触时刻和高度比，按[回弹校准](references/physics.md#从观测反推参数)判断。抓取时验证偏移和边界，松手、取消、反向操作各有可复现的结果。按[交互验收](references/interaction.md)实测点按替代、键盘和减少动态效果。需要观众读懂的动作，把起因、接触与结果交给 joyally-illust 实际合成。
+
 ## 多角色场景
 
 可在[本地运动实验室](site/lab.html)或[在线场景](https://motion.youngjunning.com/lab.html)查看三组场景，按[模型](site/model.js)与[绘制](site/art.js)分别排查。鸭群看相位、吃水和尾迹，小界走近看透视和落脚点，梅花鹿看前后肢关节与支撑脚。用时间轴或逐帧按钮回到可疑时刻，开启辅助线。窄屏会跟随群体裁切，测量前消除相机位移。按物种和视角重新标定，示例参数只用于演示。
