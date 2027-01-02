@@ -32,7 +32,7 @@ npx skills add youngjunning/joyally-motion --skill joyally-motion
 
 打开[潮间带运动实验室](assets/index.html)，选择类别，用同一时间轴检查左侧反例和右侧修正。默认静止，点击播放，拖时间可暂停。先试沙鸟步幅，再试抓住色块边缘横向拖动。无需安装运行依赖或启动服务。浏览器从本地磁盘打开 HTML，GitHub 文件页仅显示源码。
 
-[原理与感知](references/foundations.md) · [专项入口](SKILL.md) · [技术选型与旧版来源](references/tool-matrix.md) · [验收和视频导出](references/delivery-contract.md)
+[原理与感知](references/foundations.md) · [专项入口](SKILL.md) · [Motion Prompt 动作词典接入](references/motion-prompt.md) · [技术选型与旧版来源](references/tool-matrix.md) · [验收和视频导出](references/delivery-contract.md)
 
 八组实验共用[按时间取样的模型](scripts/scenes.js)。例如在仓库根目录运行 `node -p "require('./scripts/scenes').pose('physics',1.32,65)"`，可核对首次回弹的最高点。旧版 joyally-motion 的工具与交付经验在此维护。相邻仓库和其他 Skill 都是可选项。
 
